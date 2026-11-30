@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dom-obsidian-void: #070b11;
+  --dom-obsidian: #090d14;
+  --dom-obsidian-elevated: #0d131d;
+  --dom-obsidian-hover: #141d2b;
+  --dom-border: #222c3c;
+  --dom-border-strong: #2f3d52;
+  --dom-brass: #d4a359;
+  --dom-brass-bright: #e8c27d;
+  --dom-brass-soft: rgba(212, 163, 89, 0.24);
+  --dom-emerald: #10b981;
+  --dom-sky: #38bdf8;
+  --dom-crimson: #ef4444;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--dom-obsidian-void);
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  /* Translucent obsidian cartographic glass with brushed-brass top specular hairline */
+  .hud-panel {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 19, 29, 0.94) 0%,
+      rgba(9, 13, 20, 0.92) 100%
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--dom-border);
+    box-shadow:
+      inset 0 1px 0 rgba(212, 163, 89, 0.22),
+      0 14px 36px rgba(0, 0, 0, 0.68);
+  }
+
+  /* Deeper obsidian surface for modals and focused dialogs */
+  .hud-panel-solid {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 21, 32, 0.98) 0%,
+      rgba(9, 13, 20, 0.98) 100%
+    );
+    border: 1px solid #2b384c;
+    box-shadow:
+      inset 0 1px 0 rgba(212, 163, 89, 0.3),
+      0 24px 64px rgba(0, 0, 0, 0.82);
+  }
+
+  /* Subtle 6px architectural tactical chamfer */
+  .hud-chamfer {
+    clip-path: polygon(
+      6px 0,
+      calc(100% - 6px) 0,
+      100% 6px,
+      100% calc(100% - 6px),
+      calc(100% - 6px) 100%,
+      6px 100%,
+      0 calc(100% - 6px),
+      0 6px
+    );
+  }
+
+  /* Crisp data capsule for HUD readouts */
+  .hud-pill {
+    background: rgba(13, 19, 29, 0.86);
+    border: 1px solid var(--dom-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  /* Brushed-brass hairline accent divider */
+  .hud-brass-line {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(212, 163, 89, 0.48) 35%,
+      rgba(232, 194, 125, 0.6) 50%,
+      rgba(212, 163, 89, 0.48) 65%,
+      transparent 100%
+    );
+  }
+
+  /* Compact keyboard shortcut keycap */
+  .hud-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    color: #94a3b8;
+    background: rgba(7, 11, 17, 0.9);
+    border: 1px solid #2b384c;
+    border-radius: 2px;
+  }
+}
+
+/* Smooth tactile HUD micro-animations */
+@keyframes panelSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes panelSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-up {
+  animation: panelSlideUp 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-panel-right {
+  animation: panelSlideRight 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-panel-fade {
+  animation: panelFadeIn 160ms ease-out forwards;
+}
+
+/* Obsidian & brushed-brass tactical scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070b11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222c3c;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 163, 89, 0.65);
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DOMINION — Preview SFX Pack v2</title>
+<style>
+  body { background:#0f131a; color:#e6edf3; font-family:system-ui,-apple-system,sans-serif; margin:0; padding:28px; }
+  h1 { margin:0 0 6px; font-size:22px; letter-spacing:1px; color:#f4c452; }
+  p { margin:0 0 24px; color:#9aa4b2; font-size:14px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.2px; color:#7aa2f7; margin:24px 0 10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
+  button { background:#181f2a; border:1px solid #2b3545; color:#e6edf3; padding:12px 14px; border-radius:8px; cursor:pointer; text-align:left; transition:all .12s; }
+  button:hover { background:#222c3c; border-color:#f4c452; transform:translateY(-1px); }
+  button:active { transform:translateY(0); background:#2a364a; }
+  .name { font-weight:600; font-size:14px; display:block; }
+  .file { font-size:11px; color:#8b95a5; font-family:monospace; margin-top:4px; display:block; }
+</style>
+</head>
+<body>
+  <h1>DOMINION — SFX Pack v2 (Stereo)</h1>
+  <p>Clique em qualquer botão abaixo para testar os efeitos sonoros direto no navegador.</p>
+  <div id="root"></div>
+  <script>
+    const groups = [
+      { title: "Coleta de Recursos", items: [
+        ["Madeira #1", "sfx/gather/gather_wood_1.wav"],
+        ["Madeira #2", "sfx/gather/gather_wood_2.wav"],
+        ["Madeira #3", "sfx/gather/gather_wood_3.wav"],
+        ["Pedra #1", "sfx/gather/gather_stone_1.wav"],
+        ["Pedra #2", "sfx/gather/gather_stone_2.wav"],
+        ["Pedra #3", "sfx/gather/gather_stone_3.wav"],
+        ["Metal / Minério #1", "sfx/gather/gather_metal_1.wav"],
+        ["Metal / Minério #2", "sfx/gather/gather_metal_2.wav"],
+        ["Alimento #1", "sfx/gather/gather_food_1.wav"],
+        ["Alimento #2", "sfx/gather/gather_food_2.wav"],
+      ]},
+      { title: "Unidades & Combate", items: [
+        ["Selecionar Aldeão #1", "sfx/units/select_villager_1.wav"],
+        ["Selecionar Aldeão #2", "sfx/units/select_villager_2.wav"],
+        ["Selecionar Tropa", "sfx/units/select_military.wav"],
+        ["Ordem de Mover", "sfx/units/command_move.wav"],
+        ["Ordem de Atacar", "sfx/units/command_attack.wav"],
+        ["Impacto de Ataque #1", "sfx/units/attack_hit_1.wav"],
+        ["Impacto de Ataque #2", "sfx/units/attack_hit_2.wav"],
+        ["Recrutar Unidade", "sfx/units/recruit_unit.wav"],
+      ]},
+      { title: "Construção & Evolução", items: [
+        ["Posicionar Prédio", "sfx/build/build_place.wav"],
+        ["Construção Concluída", "sfx/build/build_complete.wav"],
+        ["Evolução de Era", "sfx/build/era_upgrade.wav"],
+      ]},
+      { title: "Interface & Alertas", items: [
+        ["Clique UI", "sfx/ui/ui_click.wav"],
+        ["Hover UI", "sfx/ui/ui_hover.wav"],
+        ["Erro / Sem Recurso", "sfx/ui/ui_error.wav"],
+        ["Alerta (Fome / Ataque)", "sfx/ui/alert_warning.wav"],
+      ]}
+    ];
+
+    const root = document.getElementById("root");
+    for (const g of groups) {
+      const h = document.createElement("h2");
+      h.textContent = g.title;
+      root.appendChild(h);
+      const grid = document.createElement("div");
+      grid.className = "grid";
+      for (const [label, path] of g.items) {
+        const btn = document.createElement("button");
+        btn.innerHTML = `<span class="name">${label}</span><span class="file">${path}</span>`;
+        btn.onclick = () => {
+          const a = new Audio(path);
+          a.volume = 0.85;
+          a.play();
+        };
+        grid.appendChild(btn);
+      }
+      root.appendChild(grid);
+    }
+  </script>
+</body>
+</html>

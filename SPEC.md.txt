@@ -1,0 +1,55 @@
+# Especificação do Projeto: Jogo de Administração de Civilização (Da Vila ao Domínio Planetário)
+
+## 1. Visão Geral
+Você é um engenheiro de jogos e arquiteto front-end sênior. Vamos construir um jogo de estratégia, gestão de recursos e construção de cidades/civilizações (*City Builder / 4X incremental*) para navegador, desenvolvido **estritamente por etapas**.
+
+O jogador começa com um pequeno assentamento primitivo, coleta recursos naturais de diferentes raridades, desenvolve uma economia rural/agrícola, expande para cidades e metrópoles com arranha-céus, forma uma nação e, por fim, constrói infraestrutura espacial para colonizar e dominar outros planetas.
+
+## 2. Stack Tecnológica Obrigatória
+- **Linguagem:** TypeScript (strict mode)
+- **Framework UI:** React 18+ com Vite
+- **Estilização:** Tailwind CSS (interface limpa, bordas retas/industriais, alto contraste, foco em legibilidade de dados)
+- **Gerenciamento de Estado:** Zustand (com persistência automática em `localStorage`)
+- **Renderização do Mapa:** HTML5 Canvas (grid isométrico ou 2D top-down modular)
+- **Ícones:** Lucide React
+
+## 3. Sistema de Recursos e Raridades
+Os recursos devem seguir uma progressão clara de desbloqueio, taxa de extração e raridade:
+
+| Recurso | Categoria | Raridade | Origem / Obtenção |
+| :--- | :--- | :--- | :--- |
+| **Madeira** | Básico | Comum | Florestas / Serrarias |
+| **Pedra** | Básico | Comum | Pedreiras |
+| **Alimento** | Subsistência | Comum | Fazendas / Área Rural |
+| **Cobre** | Industrial | Incomum | Minas de Cobre (energia e eletrônica) |
+| **Ferro** | Industrial | Incomum | Minas de Ferro |
+| **Aço** | Refinado | Raro | Siderúrgica (Ferro + Carvão/Energia) |
+| **Ouro** | Economia / Tech | Muito Raro | Minas Profundas / Comércio |
+| **Diamante** | Alta Tecnologia | Lendário | Escavação Profunda / Núcleo / Outros Planetas |
+
+## 4. Arquitetura de Evolução (Eras do Jogo)
+1. **Era 1 — Vila:** Coleta manual e automatizada básica (Madeira, Pedra), cabanas/casas simples, limite populacional inicial.
+2. **Era 2 — Área Rural e Economia Agrícola:** Zoneamento rural, fazendas, plantações, silos, moinhos, geração de excedente alimentar para sustentar o crescimento populacional e comércio interno.
+3. **Era 3 — Cidade e Metrópole:** Mineração de Cobre e Ferro, refinamento de Aço, redes de energia, bairros residenciais densos, indústrias pesadas e **arranha-céus** (comerciais e residenciais).
+4. **Era 4 — Nação / País:** Múltiplas regiões ou distritos integrados, impostos, PIB, árvore de pesquisa tecnológica, mineração de Ouro e Diamante, construção de Base Espacial.
+5. **Era 5 — Domínio Planetário:** Mapa estelar com novos planetas (cada um com bônus/escassez própria de recursos, ex: planeta rico em Diamante, planeta árido sem agricultura), frotas de transporte interplanetário e gestão simultânea de colônias.
+
+## 5. Regras de Engenharia e Arquitetura
+- **Separação de responsabilidades:** Mantenha a lógica de simulação (`src/engine/`), dados de construções/recursos (`src/data/`), estado global (`src/store/`) e interface (`src/components/`) rigorosamente separados.
+- **Game Loop:** Implemente um sistema de *ticks* determinístico (ex: 1 tick por segundo para economia, com controles de velocidade `1x`, `2x`, `5x` e `Pausa`).
+- **Escalabilidade:** Estruture o estado já prevendo múltiplos planetas (`planets: Record<string, PlanetState>`), mesmo que na Etapa 1 exista apenas o planeta inicial.
+- **Save/Load:** Salvamento automático no `localStorage` + botão de exportar/importar save em JSON.
+
+## 6. Plano de Execução por Etapas (REGRA CRÍTICA)
+**NÃO tente construir o jogo inteiro de uma vez.** Vamos avançar etapa por etapa. Ao final de cada etapa, pare, liste o que foi implementado, dê o comando para testar e aguarde minha aprovação antes de iniciar a próxima.
+
+- **Etapa 1 (AGORA):** Inicializar o projeto Vite + React + TS + Tailwind + Zustand. Criar o layout base (HUD superior de recursos, barra lateral de construção, área central com grid 2D clicável). Implementar coleta básica (Madeira, Pedra), construção de Casas e Serraria/Pedreira, game loop de produção por segundo e sistema de população.
+- **Etapa 2:** Implementar a **Área Rural** (terrenos férteis, fazendas, consumo de alimento por habitante, economia agrícola e mercado básico).
+- **Etapa 3:** Implementar a **Era Urbana / Metrópole** (Cobre, Ferro, refinamento de Aço, sistema de energia elétrica, evolução de casas para prédios e **arranha-céus**).
+- **Etapa 4:** Implementar **Ouro, Diamante, Árvore Tecnológica e Gestão Nacional** (impostos, pesquisa e construção do Porto Espacial).
+- **Etapa 5:** Implementar **Mapa Espacial e Dominação de Outros Planetas** (envio de missões, colonização, rotas de suprimentos entre planetas).
+
+---
+
+### Ação Imediata
+Execute apenas a **Etapa 1**: configure o ambiente do projeto, crie a estrutura de pastas e entregue um protótipo jogável no navegador com `npm run dev`.
